@@ -73,7 +73,7 @@ This one also installs [pgmpy](https://github.com/pgmpy/pgmpy), a real library, 
 | File | Role |
 |---|---|
 | `src/flan_detective/network.py` | The whole Bayesian network, with inference |
-| `src/flan_detective/cases.py` | The flan and the mammogram |
+| `src/flan_detective/cases.py` | The flan, the mammogram and a whisper game |
 | `src/flan_detective/learning.py` | Simulates nights and learns from them |
 | `src/flan_detective/library.py` | The same network, in pgmpy |
 | `src/flan_detective/__main__.py` | The commands |

@@ -1,9 +1,8 @@
 import argparse
 from time import perf_counter
 
-from flan_detective.cases import FLAN, MAMMOGRAM
+from flan_detective.cases import FLAN, MAMMOGRAM, whisper_game
 from flan_detective.learning import learn, log_likelihood, sample
-from flan_detective.network import BayesianNetwork, Node
 
 CLUES = [
     ("🌅 An ordinary morning", {}),
@@ -59,15 +58,11 @@ def arrows() -> None:
 
 
 def cost() -> None:
-    for size in (10, 15, 20):
-        rumor = BayesianNetwork(
-            Node("n0", (), {(): 0.5}) if i == 0
-            else Node(f"n{i}", (f"n{i - 1}",), {(True,): 0.9, (False,): 0.2})
-            for i in range(size)
-        )
+    for players in (10, 15, 20):
+        network = whisper_game(players)
         start = perf_counter()
-        rumor.ask(f"n{size - 1}")
-        print(f"{size} variables: {2**size:>9,} worlds, {perf_counter() - start:.3f}s")
+        network.ask(f"player_{players}")
+        print(f"{players} variables: {2**players:>9,} worlds, {perf_counter() - start:.2f}s")
 
 
 def main() -> None:
