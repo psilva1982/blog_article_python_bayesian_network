@@ -1,0 +1,22 @@
+[project]
+name = "flan-detective"
+version = "1.0.0"
+description = "A tiny Bayesian network, written from scratch, that investigates a missing flan"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+library = ["pgmpy==1.1.2"]
+
+[dependency-groups]
+dev = ["pytest>=9", "flan-detective[library]"]
+
+[project.scripts]
+flan-detective = "flan_detective.__main__:main"
+
+[tool.uv.sources]
+flan-detective = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
